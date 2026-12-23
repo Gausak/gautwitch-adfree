@@ -14,6 +14,7 @@
 const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
+const zlib = require('zlib');
 
 const root = path.join(__dirname, '..');
 /** @param {string[]} parts */
@@ -53,6 +54,20 @@ if (
 const ipkName = `${id}_${version}_all.ipk`;
 if (!fs.existsSync(file(ipkName))) fail(`Build ${ipkName} first.`);
 const ipk = fs.readFileSync(file(ipkName));
+// TVs refuse a package whose files are dated 1970 (an old @webos-tools/cli with
+// a recent Node makes them). The .ipk is an ar archive: 60-byte headers, the
+// tar's first date at byte 136.
+for (let at = 8; at < ipk.length; ) {
+  const name = ipk.toString('latin1', at, at + 16);
+  const size = Number(ipk.toString('latin1', at + 48, at + 58));
+  if (name.startsWith('data.tar.gz')) {
+    const tar = zlib.gunzipSync(ipk.subarray(at + 60, at + 60 + size));
+    if (!parseInt(tar.toString('latin1', 136, 147), 8)) {
+      fail('The files in the package are dated 1970: update @webos-tools/cli.');
+    }
+  }
+  at += 60 + size + (size % 2);
+}
 const sha256 = crypto.createHash('sha256').update(ipk).digest('hex');
 
 const languages = fs

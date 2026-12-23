@@ -33,7 +33,7 @@
     "@types/eslint": "^8.56.7",
     "@types/eslint__js": "^8.42.3",
     "@types/eslint-config-prettier": "^6.11.3",
-    "@webos-tools/cli": "^3.0.6",
+    "@webos-tools/cli": "^3.2.6",
     "babel-loader": "^9.1.3",
     "babel-plugin-polyfill-corejs3": "^0.10.4",
     "babel-plugin-polyfill-regenerator": "^0.6.1",
