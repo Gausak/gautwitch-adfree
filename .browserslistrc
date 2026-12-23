@@ -1,6 +1,6 @@
-# WAM uses WebKit on webOS 1 and 2
-chrome 38 # webOS 3.x
-chrome 53 # webOS 4.x
+# Oldest engine first. ad_skip_core.js and patch_amazon_worker.js ship
+# untranspiled (ES2019), so Chromium 68 (webOS 5) is the real minimum; older
+# webOS versions could not run the app anyway.
 chrome 68 # webOS 5
 chrome 79 # webOS 6
 chrome 87 # webOS 7 (22)

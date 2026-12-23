@@ -1,0 +1,15 @@
+{
+  "1.0.0": {
+    "es": ["Primera versión"],
+    "en": ["First version"],
+    "pt-BR": ["Primeira versão"],
+    "de": ["Erste Version"],
+    "fr": ["Première version"],
+    "it": ["Prima versione"],
+    "pl": ["Pierwsza wersja"],
+    "tr": ["İlk sürüm"],
+    "ru": ["Первая версия"],
+    "ja": ["最初のバージョン"],
+    "zh-TW": ["首個版本"]
+  }
+}

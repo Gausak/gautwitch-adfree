@@ -126,7 +126,7 @@ test('registers once per document and cancels both connections on unload', async
   await loadResponder();
   assert.equal(globalThis.window.__tafScreenSaver, state);
   assert.equal(state.subscription.calls.length, 1);
-  assert.match(state.clientName, /^twitch\.adamffdev\.v1\.[a-z0-9]+$/);
+  assert.match(state.clientName, /^io\.github\.gautwitchadfree\.[a-z0-9]+$/);
   listeners.unload();
   assert.equal(state.subscription.cancelled, true);
   assert.equal(state.response.cancelled, true);

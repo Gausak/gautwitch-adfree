@@ -1,14 +1,14 @@
 {
-  "id": "twitch.adamffdev.v1",
-  "version": "1.6.6",
-  "vendor": "webosbrew.org",
+  "id": "io.github.gautwitchadfree",
+  "version": "1.0.0",
+  "vendor": "Gausak",
   "type": "web",
   "main": "index.html",
-  "title": "Twitch AdFree",
+  "title": "GauTwitch AdFree",
   "icon": "icon.png",
   "splashBackground": "splash.png",
   "largeIcon": "largeIcon.png",
-  "iconColor": "#000000",
+  "iconColor": "#0c0a12",
   "vendorExtension": {
     "userAgent": "$browserName$/$browserVersion$ ($platformName$-$platformVersion$), _TV_O18/$firmwareVersion$ (LG, $modelName$, $networkMode$)",
     "allowCrossDomain": true
@@ -16,7 +16,7 @@
   "enablePigScreenSaver": false,
   "privilegedJail": true,
   "supportQuickStart": true,
-  "dialAppName": "Twitch AdFree",
+  "dialAppName": "GauTwitch AdFree",
   "disableBackHistoryAPI": false,
   "supportGIP": true
 }

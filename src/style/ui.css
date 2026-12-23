@@ -1,236 +1,583 @@
-.taf-ui-container {
+/* #region Settings panel (RED button) --- */
+/* Sizes follow the screen height, so the panel looks the same at any
+   resolution the TV client renders at. */
+.taf-panel {
+  /* Twitch's own dark greys; the OLED and transparent themes override. */
+  --taf-bg: #18181b;
+  --taf-surface: #0e0e10;
+  --taf-raised: #2f2f35;
+  --taf-focus-end: #26262c;
+  --taf-line: #2f2f35;
   position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 60%;
-  max-height: 95vh;
-  background: rgba(20, 20, 25, 0.95);
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2147483600;
+  display: none;
+  flex-direction: column;
+  width: 36vw;
+  min-width: 520px;
+  box-sizing: border-box;
+  padding: 4.4vh 3vh 3vh;
+  background: var(--taf-bg);
+  border-right: 1px solid rgba(191, 148, 255, 0.25);
+  box-shadow: 0 0 8vh 2vh rgba(0, 0, 0, 0.85);
+  color: #efeff1;
+  font:
+    400 2.2vh/1.3 Inter,
+    Roobert,
+    'Helvetica Neue',
+    Arial,
+    sans-serif;
+  letter-spacing: 0.01em;
+}
+
+.taf-panel.is-open {
+  display: flex;
+}
+
+.taf-panel--right {
+  left: auto;
+  right: 0;
+  border-right: none;
+  border-left: 1px solid rgba(191, 148, 255, 0.25);
+}
+
+/* Purple glow at the top: the panel's only decoration. */
+.taf-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 22vh;
+  background: radial-gradient(
+    ellipse at 20% 0,
+    rgba(145, 71, 255, 0.28),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.taf-panel__head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2vh;
+  margin-bottom: 3.6vh;
+}
+
+/* The app's own icon (assets/icon.svg, set in settings_panel.js). */
+.taf-mark {
+  flex: none;
+  width: 7.2vh;
+  height: 7.2vh;
+  background: center / contain no-repeat;
+}
+
+.taf-brand__name {
+  font-size: 3.4vh;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.taf-status {
+  display: flex;
+  align-items: center;
+  gap: 1vh;
+  margin-top: 0.4vh;
+  color: #8bf5b5;
+  font-size: 1.8vh;
+}
+
+.taf-status::before {
+  content: '';
+  width: 1.1vh;
+  height: 1.1vh;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 1.2vh currentColor;
+}
+
+.taf-stats {
+  margin-top: 0.3vh;
+  color: #8f8f99;
+  font-size: 1.6vh;
+}
+
+.taf-status.is-bad {
+  color: #ff8a8a;
+}
+
+.taf-tabs {
+  position: relative;
+  display: flex;
+  gap: 0.8vh;
+  padding: 0.7vh;
+  margin-bottom: 2.4vh;
+  background: var(--taf-surface);
+  border-radius: 2.2vh;
+}
+
+.taf-tab {
+  /* As wide as its name needs, and an equal share of what is left. */
+  flex: 1 1 auto;
+  padding: 1.3vh 0.9vh;
+  font-size: 2.1vh;
+  white-space: nowrap;
+  border-radius: 1.6vh;
+  color: #8f8f99;
+  font-weight: 600;
+  text-align: center;
+}
+
+.taf-tab.is-active {
+  background: var(--taf-raised);
   color: #fff;
-  border-radius: 16px;
-  border: 1px solid #9147ff; /* Twitch purple */
-  padding: 24px;
-  font-size: 2rem;
-  z-index: 10000;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+.taf-tab.is-focused {
+  background: #9147ff;
+  box-shadow: 0 0 2.4vh rgba(145, 71, 255, 0.6);
+}
+
+.taf-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
+  gap: 0.6vh;
 }
 
-.taf-hidden {
-  display: none !important;
+.taf-row {
+  /* Never squeezed: when a tab has more rows than fit, the list scrolls to
+     the focused one instead (scrollIntoView in settings_panel.js). */
+  flex: none;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2vh;
+  min-height: 7.6vh;
+  padding: 1.3vh 2vh 1.3vh 2.4vh;
+  border-radius: 1.8vh;
 }
 
-.taf-ui-container h1 {
-  margin: 0 0 12px 0;
-  color: #9147ff;
-  font-size: 2.5rem;
+.taf-row.is-focused {
+  background: linear-gradient(
+    90deg,
+    rgba(145, 71, 255, 0.32),
+    var(--taf-focus-end) 85%
+  );
+}
+
+.taf-row.is-focused::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 1.4vh;
+  bottom: 1.4vh;
+  width: 0.6vh;
+  border-radius: 0.3vh;
+  background: #bf94ff;
+}
+
+.taf-row.is-muted {
+  opacity: 0.4;
+}
+
+.taf-row__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.taf-row__title {
+  font-size: 2.4vh;
   font-weight: 600;
 }
 
-.taf-subtitle {
-  margin: 0 0 24px 0;
-  color: #adadb8;
-  font-size: 1.5rem;
-  text-align: center;
+.taf-row__help {
+  margin-top: 0.3vh;
+  color: #8f8f99;
+  font-size: 1.7vh;
 }
 
-.taf-options-list {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  margin-bottom: 24px;
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow-y: auto;
-  padding-right: 8px;
-}
-
-/*
- * Always-visible scrollbar so users can tell there are more options below the
- * visible area (webOS otherwise renders an overlay scrollbar that is hidden
- * until interacted with).
- */
-.taf-options-list::-webkit-scrollbar {
-  width: 14px;
-}
-
-.taf-options-list::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.08);
-  border-radius: 8px;
-}
-
-.taf-options-list::-webkit-scrollbar-thumb {
-  background: #9147ff;
-  border-radius: 8px;
-}
-
-.taf-options-list::-webkit-scrollbar-thumb:hover {
-  background: #a970ff;
-}
-
-.taf-ui-container label {
+.taf-ctl {
+  flex: none;
   display: flex;
   align-items: center;
-  gap: 6px;
-  cursor: pointer;
-  padding: 8px 12px;
-  border-radius: 8px;
+  gap: 1vh;
 }
 
-.taf-ui-container input[type='checkbox'] {
-  width: 35px;
-  height: 35px;
-  accent-color: #9147ff;
-  cursor: pointer;
+.taf-ctl--choice,
+.taf-ctl--number {
+  position: relative;
+  justify-content: space-between;
+  width: 27vh;
+  padding-bottom: 1.4vh;
 }
 
-.taf-config-item {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 8px 12px;
-  border-radius: 8px;
-  margin: 6px 0;
-}
-
-.taf-config-label {
-  color: #fff;
-  font-size: 2rem;
-  cursor: default;
-  display: block;
-}
-
-.taf-fullwidth-input {
-  width: 100%;
-  padding: 12px;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(145, 71, 255, 0.3);
-  border-radius: 6px;
-  color: #fff;
-  font-size: 1.5rem;
-  font-family: monospace;
-  box-sizing: border-box;
-}
-
-.taf-fullwidth-input:focus {
-  outline: none;
-  border-color: #9147ff;
-  background: rgba(255, 255, 255, 0.15);
-  box-shadow: 0 0 8px rgba(145, 71, 255, 0.3);
-}
-
-.taf-fullwidth-input::placeholder {
-  color: rgba(255, 255, 255, 0.5);
-}
-
-.taf-text-input {
+.taf-ctl__value {
   flex: 1;
-  padding: 8px 12px;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(145, 71, 255, 0.3);
-  border-radius: 6px;
-  color: #fff;
-  font-size: 1.5rem;
-  font-family: monospace;
-  min-width: 200px;
-}
-
-.taf-text-input:focus {
-  outline: none;
-  border-color: #9147ff;
-  background: rgba(255, 255, 255, 0.15);
-  box-shadow: 0 0 8px rgba(145, 71, 255, 0.3);
-}
-
-.taf-text-input::placeholder {
-  color: rgba(255, 255, 255, 0.5);
-}
-
-/* Estilo para el foco en los checkboxes */
-.taf-ui-container input[type='checkbox']:focus {
-  outline: 2px solid #b583ff;
-  outline-offset: 2px;
-}
-
-/* Match focus style for arrow buttons */
-.taf-number-arrows button,
-.taf-reset-config-btn {
-  margin-left: 8px;
-}
-
-.taf-number-arrows button,
-.taf-reset-config-btn::first-letter {
-  color: #c097ff !important;
-}
-
-.taf-number-arrows button:focus,
-.taf-reset-config-btn:focus {
-  outline: 2px solid #b583ff !important;
-  outline-offset: 2px;
-}
-
-.taf-footer {
-  margin-top: auto;
   text-align: center;
-  color: #adadb8;
-  font-size: 1.5rem;
-  padding-top: 16px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-weight: 600;
+  /* A long value wraps to a second line instead of being cut off. */
+  white-space: normal;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
 }
 
-.github-icon {
-  width: 25px;
-  height: 25px;
-  vertical-align: middle;
-  filter: invert(100%);
-  margin-left: 5px;
-  margin-right: 4px;
+.taf-ctl__label {
+  min-width: 3.4vh;
+  color: #8f8f99;
+  font-weight: 600;
 }
 
-.taf-notification-container {
-  position: fixed;
-  right: 10px;
-  bottom: 10px;
-  font-size: 16pt;
-  z-index: 2147483645;
-}
-
-.taf-notification-container .message {
-  background: rgba(0, 0, 0, 0.7);
-  color: white;
-  padding: 1em;
-  margin: 0.5em;
-  transition: all 0.3s ease-in-out;
-  opacity: 1;
+.taf-arrow {
+  color: #5c5c66;
+  font-size: 3vh;
+  font-weight: 400;
   line-height: 1;
-  float: right;
 }
 
-.taf-notification-container .message-success {
-  border-right: 10px solid rgba(50, 255, 50, 0.3);
+.taf-row.is-focused .taf-arrow {
+  color: #bf94ff;
 }
 
-.taf-notification-container .message-error {
-  border-right: 10px solid rgba(255, 50, 50, 0.4);
+.taf-dots,
+.taf-bar {
+  position: absolute;
+  left: 3vh;
+  right: 3vh;
+  bottom: 0;
 }
 
-.taf-notification-container .message-info {
-  border-right: 10px solid rgba(50, 150, 255, 0.4);
+.taf-dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.8vh;
 }
 
-.taf-notification-container .message-hidden {
-  opacity: 0;
-  margin: 0 0.5em;
-  padding: 0 1em;
-  line-height: 0;
+.taf-dots i {
+  width: 0.8vh;
+  height: 0.8vh;
+  border-radius: 50%;
+  background: #3a3a42;
 }
 
-.emote {
-  height: 2.6rem;
+.taf-dots i.is-on {
+  width: 2.4vh;
+  border-radius: 0.4vh;
+  background: #bf94ff;
+}
+
+.taf-bar {
+  height: 0.5vh;
+  border-radius: 0.25vh;
+  background: #2a2a30;
+  overflow: hidden;
+}
+
+.taf-bar i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #772ce8, #bf94ff);
+}
+
+.taf-switch {
+  position: relative;
+  width: 7vh;
+  height: 3.8vh;
+  border-radius: 1.9vh;
+  background: #34343b;
+}
+
+.taf-switch i {
+  position: absolute;
+  top: 0.5vh;
+  left: 0.5vh;
+  width: 2.8vh;
+  height: 2.8vh;
+  border-radius: 50%;
+  background: #9a9aa3;
+}
+
+.taf-switch.is-on {
+  background: #9147ff;
+}
+
+.taf-switch.is-on i {
+  left: auto;
+  right: 0.5vh;
+  background: #fff;
+}
+
+.taf-switch.is-on + .taf-ctl__label {
+  color: #fff;
+}
+
+.taf-button {
+  padding: 1vh 2.6vh;
+  border-radius: 1.4vh;
+  background: var(--taf-raised);
+  font-weight: 600;
+}
+
+.taf-row.is-focused .taf-button {
+  background: #9147ff;
+}
+
+.taf-button.is-armed {
+  background: #e91916 !important;
+}
+
+/* Whose work this is based on, under the last tab's rows. */
+.taf-credit {
+  flex: none;
+  padding: 2.4vh 2.4vh 1vh;
+  color: #8f8f99;
+  font-size: 1.7vh;
+  text-align: center;
+}
+
+/* A new version is waiting there. */
+.taf-tab.has-news::after {
+  content: '';
+  display: inline-block;
+  width: 1vh;
+  height: 1vh;
+  margin-left: 0.7vh;
+  border-radius: 50%;
+  background: #bf94ff;
   vertical-align: middle;
 }
+
+.taf-tab.has-news.is-focused::after {
+  background: #fff;
+}
+
+.taf-keys {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1vh 1.4vh;
+  padding-top: 2.2vh;
+  margin-top: 1.6vh;
+  border-top: 1px solid var(--taf-line);
+  color: #8f8f99;
+  font-size: 1.6vh;
+}
+
+.taf-keys__item {
+  display: flex;
+  align-items: center;
+  gap: 0.8vh;
+}
+
+.taf-keys kbd {
+  min-width: 2.6vh;
+  padding: 0.3vh 0.8vh;
+  border-radius: 0.6vh;
+  background: var(--taf-raised);
+  color: #efeff1;
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+}
+
+.taf-keys kbd.taf-kbd-red {
+  min-width: 0;
+  width: 2.4vh;
+  height: 1.6vh;
+  padding: 0;
+  background: #e91916;
+}
+
+.taf-keys__ver {
+  margin-left: auto;
+  color: #53535f;
+}
+html.taf-oled .taf-panel {
+  --taf-bg: #000;
+  --taf-surface: #121214;
+  --taf-raised: #26262c;
+  --taf-focus-end: #141417;
+  --taf-line: #1f1f23;
+}
+
+/* See-through panel: the stream stays visible behind the settings. */
+html.taf-theme-transparent .taf-panel {
+  --taf-bg: rgba(14, 14, 16, 0.72);
+  --taf-surface: rgba(0, 0, 0, 0.45);
+  --taf-raised: rgba(255, 255, 255, 0.16);
+  --taf-focus-end: rgba(14, 14, 16, 0.35);
+  --taf-line: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(1.2vh) saturate(1.2);
+  box-shadow: none;
+  border-color: rgba(255, 255, 255, 0.12);
+  text-shadow: 0 0.15vh 0.6vh rgba(0, 0, 0, 0.9);
+}
+
+html.taf-theme-transparent .taf-panel::before {
+  display: none;
+}
+
+html.taf-theme-transparent .taf-row__help,
+html.taf-theme-transparent .taf-credit,
+html.taf-theme-transparent .taf-keys {
+  color: #d3d3d9;
+}
+/* #endregion Settings panel */
+
+/* #region "New version" card (update_card.js) */
+.taf-card {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2147483600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.75);
+  color: #efeff1;
+  font:
+    400 2.2vh/1.35 Inter,
+    Roobert,
+    'Helvetica Neue',
+    Arial,
+    sans-serif;
+}
+
+.taf-card__box {
+  box-sizing: border-box;
+  width: 84vh;
+  max-height: 86vh;
+  overflow: hidden;
+  padding: 4.4vh 4.8vh 3.4vh;
+  border: 1px solid rgba(191, 148, 255, 0.35);
+  border-radius: 2.6vh;
+  background: radial-gradient(
+      ellipse at 20% 0,
+      rgba(145, 71, 255, 0.3),
+      transparent 65%
+    ),
+    #0e0e10;
+}
+
+.taf-card__app {
+  color: #bf94ff;
+  font-size: 1.9vh;
+  font-weight: 600;
+}
+
+.taf-card__title {
+  margin-top: 0.4vh;
+  font-size: 3.8vh;
+  font-weight: 700;
+}
+
+.taf-card__notes {
+  margin: 2.2vh 0 0;
+  padding: 0 0 0 2.6vh;
+  color: #d3d3d9;
+  list-style: disc;
+}
+
+.taf-card__notes li {
+  list-style: inherit;
+  margin-top: 0.8vh;
+}
+
+.taf-card__buttons {
+  display: flex;
+  margin-top: 3.6vh;
+}
+
+.taf-card__button {
+  margin-right: 1.6vh;
+  padding: 1.4vh 3.4vh;
+  border: 1px solid rgba(191, 148, 255, 0.4);
+  border-radius: 1.6vh;
+  background: #26262c;
+  font-weight: 600;
+}
+
+.taf-card__button.is-focused {
+  background: #9147ff;
+  box-shadow: 0 0 2.4vh rgba(145, 71, 255, 0.6);
+}
+
+.taf-card__hint {
+  margin-top: 2.4vh;
+  color: #8f8f99;
+  font-size: 1.7vh;
+}
+/* #endregion "New version" card */
+
+/* #region Focus restore (focus_memory.js) */
+html.taf-restoring-focus main {
+  opacity: 0 !important;
+}
+/* #endregion Focus restore */
+
+/* #region Interface size (Twitch sizes in rem from 0.9375vw) */
+html.taf-ui-scale {
+  font-size: calc(0.9375vw * var(--taf-ui-scale, 1)) !important;
+}
+/* #endregion Interface size */
+
+/* #region Chat messages */
+body.taf-hide-badges [data-taf-badge] {
+  display: none !important;
+}
+
+/* Transitions are switched off page-wide, so fading uses an animation. */
+@keyframes taf-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+[data-taf-faded],
+body.with-chat-overlay.taf-chat-idle main > aside {
+  animation: taf-fade-out 0.8s ease forwards;
+}
+
+[data-taf-gone] {
+  display: none !important;
+}
+
+[data-taf-mention] {
+  background: rgba(145, 71, 255, 0.38) !important;
+  box-shadow: inset 0.5vh 0 0 #bf94ff;
+  border-radius: 0.6vh;
+}
+/* #endregion Chat messages */
+
+/* #region Idle dimming (oled_care.js) */
+@keyframes taf-dim-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.88;
+  }
+}
+
+#taf-idle-dim {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2147483646;
+  background: #000;
+  pointer-events: none;
+  animation: taf-dim-in 4s ease forwards;
+}
+/* #endregion Idle dimming */
 
 /* #region Chat overlay --- */
 body.with-chat-overlay main.lbltmd {
@@ -255,13 +602,14 @@ body.with-chat-overlay main > section {
 
 body.with-chat-overlay main > aside {
   position: fixed !important;
-  right: 0 !important;
+  /* --taf-shift-*: burn-in protection (oled_care.js). */
+  right: var(--taf-shift-x, 0px) !important;
   height: calc(var(--taf-chat-height, 100) * 1vh) !important;
   width: calc(var(--taf-chat-width, 380) * 1px) !important;
   z-index: 10 !important;
   background-color: rgba(0, 0, 0, var(--taf-chat-transparency, 0.5)) !important;
   border-left: none !important;
-  box-shadow: -2px 0 10px rgba(0, 0, 0, 0.5);
+  box-shadow: none !important;
   text-shadow: 1px 1px 2px #000 !important;
   color: #fff !important;
 }
@@ -272,19 +620,30 @@ body.with-chat-overlay .r-ongcgc {
 
 body.with-chat-overlay.chat-left main > aside {
   right: auto !important;
-  left: 0 !important;
+  left: var(--taf-shift-x, 0px) !important;
   border-left: none !important;
   border-right: none !important;
-  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.5);
+}
+
+/* Flat overlay: no shades inside the chat either (Twitch fades the top of the
+   message list with a gradient). Badge and emote images set their own
+   background-image inline, so they are left alone. */
+body.with-chat-overlay main > aside *:not([style*='background-image']) {
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+body.with-chat-overlay.chat-left.taf-chat-collapsed main > aside {
+  visibility: hidden !important;
 }
 
 /* Vertical alignment */
 body.with-chat-overlay.chat-top main > aside {
-  top: 0 !important;
+  top: var(--taf-shift-y, 0px) !important;
   bottom: auto !important;
 }
 body.with-chat-overlay.chat-bottom main > aside {
-  bottom: 0 !important;
+  bottom: var(--taf-shift-y, 0px) !important;
   top: auto !important;
   overflow: hidden !important;
 }
@@ -293,17 +652,12 @@ body.with-chat-overlay main > aside > div > div > div:nth-of-type(3) {
 }
 /* #endregion Chat overlay */
 
-/* Low Latency Banner */
-.taf-low-latency-banner {
-  display: none;
-  z-index: 99999;
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  border-radius: 5px;
-  padding: 5px;
-  color: red;
-  font-family: Monaco, monospace;
-  font-weight: bold;
-  background-color: rgba(0, 0, 0, 0.75);
+/* #region OLED theme */
+html.taf-oled,
+html.taf-oled body,
+html.taf-oled #root,
+html.taf-oled main {
+  background-color: #000 !important;
 }
+
+/* #endregion OLED theme */

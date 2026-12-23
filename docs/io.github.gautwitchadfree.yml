@@ -1,0 +1,30 @@
+# Listing for https://github.com/webosbrew/apps-repo (packages/io.github.gautwitchadfree.yml)
+title: GauTwitch AdFree
+iconUri: https://raw.githubusercontent.com/Gausak/gautwitch-adfree/main/assets/largeIcon.png
+manifestUrl: https://github.com/Gausak/gautwitch-adfree/releases/latest/download/io.github.gautwitchadfree.manifest.json
+category: streaming
+group: twitch
+pool: main
+requirements:
+  webosRelease: '>=5.0'
+shortDescription: Twitch without ads, chat over the video, 11 languages
+description: |
+  Twitch's TV client without stream ads: the stream keeps playing.
+
+  **This is a fork of [Twitch AdFree](https://github.com/adamff-dev/twitch-adfree-webos), the original app by [adamff-dev](https://github.com/adamff-dev), which is no longer in development. Thank you for that work!** Both can be installed at the same time.
+
+  - Skips stream ads with a clean backup of the same stream
+  - Fixed quality, chat over the video, screen off with audio on
+  - Follows raids and reconnects by itself
+  - OLED, original and transparent themes
+  - 11 languages, Twitch's own menus included
+  - Signed updates from inside the app
+screenshots:
+  - url: https://raw.githubusercontent.com/Gausak/gautwitch-adfree/main/docs/img/en/chat.png
+    caption: Chat over the video (demo content)
+  - url: https://raw.githubusercontent.com/Gausak/gautwitch-adfree/main/docs/img/en/settings.png
+    caption: Settings
+  - url: https://raw.githubusercontent.com/Gausak/gautwitch-adfree/main/docs/img/en/update.png
+    caption: New version card
+antiFeatures:
+  NonFreeNet: It is a client for Twitch, a closed service.

@@ -1,119 +1,102 @@
 import {
   CONFIG_KEY,
-  PROXY_SERVER_1,
+  SHARED_CONFIG_KEY,
   configOptions
-} from './constants/config.constants';
+} from './constants/config.constants.js';
 
-// The single `customProxyUrl` config was replaced by up to 5 `proxyServerN` slots.
-const LEGACY_CUSTOM_PROXY_URL_KEY = 'customProxyUrl';
-const LEGACY_LUMINOUS_CUSTOM_PROXY =
-  'https://as.luminous.dev/live/$channel?allow_source=true&allow_audio_only=true&fast_bread=true';
-const LEGACY_USHER_CUSTOM_PROXY =
-  'https://usher.ttvnw.net/api/v2/channel/hls/$channel.m3u8';
-
-function migrateLegacyCustomProxyUrl(parsed) {
-  if (!parsed || typeof parsed !== 'object') {
-    return false;
-  }
-  const raw = parsed[LEGACY_CUSTOM_PROXY_URL_KEY];
-  if (typeof raw !== 'string') {
-    return false;
-  }
-
-  // Only carry over a user-provided value; the old defaults are dropped.
-  const value = raw.trim();
-  const wasDefault =
-    value === '' ||
-    value === LEGACY_LUMINOUS_CUSTOM_PROXY ||
-    value === LEGACY_USHER_CUSTOM_PROXY;
-  if (!wasDefault && !parsed[PROXY_SERVER_1]) {
-    parsed[PROXY_SERVER_1] = raw;
-  }
-  delete parsed[LEGACY_CUSTOM_PROXY_URL_KEY];
-  return true;
+const defaultConfig = {};
+const changeTargets = {};
+for (const key of Object.keys(configOptions)) {
+  defaultConfig[key] = configOptions[key].default;
+  changeTargets[key] = new EventTarget();
 }
-
-const defaultConfig = (() => {
-  let ret = {};
-  for (const k in configOptions) {
-    ret[k] = configOptions[k].default;
-  }
-  return ret;
-})();
-
-/** @type {Record<string, DocumentFragment>} as const */
-const configFrags = (() => {
-  let ret = {};
-  for (const k in configOptions) {
-    ret[k] = new DocumentFragment();
-  }
-  return ret;
-})();
-
-function loadStoredConfig() {
-  const storage = window.localStorage.getItem(CONFIG_KEY);
-
-  if (storage === null) {
-    return null;
-  }
-
-  try {
-    const parsed = JSON.parse(storage);
-    if (migrateLegacyCustomProxyUrl(parsed)) {
-      window.localStorage.setItem(CONFIG_KEY, JSON.stringify(parsed));
-    }
-    return parsed;
-  } catch (err) {
-    console.warn('Error parsing stored config:', err);
-    return null;
-  }
-}
-
-let localConfig = loadStoredConfig() ?? Object.create(defaultConfig);
 
 function configExists(key) {
   return Object.hasOwn(configOptions, key);
 }
 
-export function configGetDesc(key) {
+function assertKnown(key, action) {
   if (!configExists(key)) {
-    throw new Error('tried to get desc for unknown config key: ' + key);
+    throw new Error(`tried to ${action} unknown config key: ${key}`);
   }
-
-  return configOptions[key].desc;
 }
 
+function saveConfig(config) {
+  try {
+    window.localStorage.setItem(CONFIG_KEY, JSON.stringify(config));
+  } catch (err) {
+    console.warn('Error saving config:', err);
+  }
+}
+
+// Settings that no longer exist in the app are dropped from storage. The first
+// time, the ones saved under the shared key are copied to ours (and left there:
+// they may belong to the original app).
+function loadStoredConfig() {
+  let stored = null;
+  let copied = false;
+  try {
+    stored = window.localStorage.getItem(CONFIG_KEY);
+    if (stored === null) {
+      stored = window.localStorage.getItem(SHARED_CONFIG_KEY);
+      copied = stored !== null;
+    }
+  } catch (err) {
+    console.warn('Error reading stored config:', err);
+  }
+  if (stored === null) {
+    return {};
+  }
+
+  let parsed;
+  try {
+    parsed = JSON.parse(stored);
+  } catch (err) {
+    console.warn('Error parsing stored config:', err);
+    return {};
+  }
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+    return {};
+  }
+
+  let pruned = copied;
+  // 1.0.0 had an on/off "best quality" switch; off now means automatic.
+  if (parsed.lockBestQuality === false && parsed.quality === undefined) {
+    parsed.quality = 'Auto';
+  }
+  for (const key of Object.keys(parsed)) {
+    if (!configExists(key)) {
+      delete parsed[key];
+      pruned = true;
+    }
+  }
+  if (pruned) {
+    saveConfig(parsed);
+  }
+  return parsed;
+}
+
+const localConfig = loadStoredConfig();
+
 export function configRead(key) {
-  if (!configExists(key)) {
-    throw new Error('tried to read unknown config key: ' + key);
+  assertKnown(key, 'read');
+  const value = localConfig[key];
+  if (value === undefined) {
+    return defaultConfig[key];
   }
-
-  if (localConfig[key] === undefined) {
-    console.warn(
-      'Populating key',
-      key,
-      'with default value',
-      defaultConfig[key]
-    );
-
-    localConfig[key] = defaultConfig[key];
+  const options = configOptions[key].options;
+  if (options && !options.includes(value)) {
+    return defaultConfig[key];
   }
-
-  return localConfig[key];
+  return value;
 }
 
 export function configWrite(key, value) {
-  if (!configExists(key)) {
-    throw new Error('tried to write unknown config key: ' + key);
-  }
-
-  const oldValue =
-    localConfig[key] !== undefined ? localConfig[key] : defaultConfig[key];
-
+  assertKnown(key, 'write');
+  const oldValue = configRead(key);
   localConfig[key] = value;
-  window.localStorage[CONFIG_KEY] = JSON.stringify(localConfig);
-
-  configFrags[key].dispatchEvent(
+  saveConfig(localConfig);
+  changeTargets[key].dispatchEvent(
     new CustomEvent('tafConfigChange', {
       detail: { key, newValue: value, oldValue }
     })
@@ -121,11 +104,6 @@ export function configWrite(key, value) {
 }
 
 export function configAddChangeListener(key, callback) {
-  const frag = configFrags[key];
-  frag.addEventListener('tafConfigChange', callback);
-}
-
-export function configRemoveChangeListener(key, callback) {
-  const frag = configFrags[key];
-  frag.removeEventListener('tafConfigChange', callback);
+  assertKnown(key, 'listen to');
+  changeTargets[key].addEventListener('tafConfigChange', callback);
 }

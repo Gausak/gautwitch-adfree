@@ -79,10 +79,27 @@ export default [
   },
 
   {
+    // Shipped as-is (no Babel) and also run inside the player Worker: keep
+    // them within what the oldest supported TV engine parses.
+    files: [
+      'src/scripts/ad_skip_core.js',
+      'src/scripts/patch_amazon_worker.js'
+    ],
+    languageOptions: {
+      ecmaVersion: 2019,
+      globals: {
+        // Only reached outside browsers/workers (e.g. tests).
+        globalThis: 'readonly'
+      }
+    }
+  },
+
+  {
     // Why doesn't ESLint do this by default is beyond me.
     files: ['**/*.cjs'],
     languageOptions: {
-      sourceType: 'commonjs'
+      sourceType: 'commonjs',
+      globals: { ...globals.node }
     }
   },
 

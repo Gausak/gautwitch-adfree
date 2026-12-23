@@ -2,7 +2,7 @@
 // Source: https://blog.illixion.com/2022/10/webos-prevent-screensaver/
 // Source: https://github.com/webosbrew/apps-repo/issues/60#issuecomment-1133907357
 
-const PACKAGE_NAME = 'twitch.adamffdev.v1';
+import { APP_ID } from '../constants/global.constants.js';
 
 function registerScreenSaver() {
   if (window.__tafScreenSaver) return;
@@ -10,7 +10,7 @@ function registerScreenSaver() {
   // webOS can retain the previous document's client name after navigation.
   // Keep both native bridges alive for the lifetime of this document.
   const state = (window.__tafScreenSaver = {
-    clientName: `${PACKAGE_NAME}.${Date.now().toString(36)}`,
+    clientName: `${APP_ID}.${Date.now().toString(36)}`,
     subscription: new window.WebOSServiceBridge(),
     response: new window.WebOSServiceBridge()
   });
@@ -63,10 +63,7 @@ function registerScreenSaver() {
   });
 }
 
-registerScreenSaver();
-
-/**
- * Force babel to interpret this file as ESM so it
- * polyfills with ESM imports instead of CommonJS.
- */
-export {};
+// Only webOS has the service bridge (not a desktop browser or test page).
+if (typeof window.WebOSServiceBridge === 'function') {
+  registerScreenSaver();
+}

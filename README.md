@@ -1,184 +1,110 @@
-# Twitch AdFree
+<div align="center">
 
-> [!WARNING]
-> **This version is no longer maintained.** There will be no more updates or fixes for Twitch AdFree.
->
-> Please use **[Twitch Lite](https://github.com/adamff-dev/twitch-lite-webos)** instead: a new, independent Twitch client for LG webOS TVs that is better in performance and features. It is much lighter (a single small page with no frameworks, built for entry-level TVs) and has more features, such as a synchronized chat replay for past broadcasts, resuming where you left a video, live alerts when a channel you follow goes live, FrankerFaceZ emotes on top of Twitch, 7TV and BetterTTV, restoring the audio of muted VOD segments, and a QR sign-in.
->
-> Download it from the [latest release](https://github.com/adamff-dev/twitch-lite-webos/releases/latest).
+<img src="assets/icon.svg" width="140" alt="GauTwitch AdFree">
 
-A webOS application that enhances your Twitch viewing experience by blocking ads, automatically claiming channel points, bypassing subscriber-only VOD restrictions, and providing additional features like emote support and improved chat styles.
+# GauTwitch AdFree
 
-Based on [youtube-webos](https://github.com/webosbrew/youtube-webos)
+**Twitch on your LG TV, without ads.**
 
-## Features
+English · [Español](README.es.md)
 
-- **Ad Blocking:** Mute and hide ads automatically
-- **Channel Points:** Automatically claims community points during streams
-- **Sub-only VODs:** View subscriber-only VODs without a subscription
-- **Emote Support:** Integrated support for 7TV and BTTV emotes in chat
-- **Performance:** Disable animations to improve performance on lower-end devices
-- **Auto-Accept:** Automatically reject cookies and accept mature content banner
-- **Chat Overlay:** Display chat as a transparent overlay on top of the video with customizable position, size, and font settings
-- **Status Messages:** Optional notifications for blocked ads and claimed channel points
-- **Navigation Shortcuts:** Navigate through top navigation using number keys:
-  - 1️⃣ — Home
-  - 2️⃣ — Following
-  - 3️⃣ — Browse
-  - 4️⃣ — Search
-
-**Note:** Configuration screen can be opened by pressing 🟩 GREEN button on the remote.
-
-## Screenshots
-
-![Settings Screen](https://raw.githubusercontent.com/adamff-dev/twitch-adfree-webos/refs/heads/main/screenshots/settings.png)
-
-## Contribution
-
-We welcome contributions of any kind — code, documentation, bug reports, or feature suggestions.
-
-If you find this project helpful and want to support its development, consider making a donation.
-
-Your support helps keep the project active and maintained. Thank you! 🙌
-
-<div style="display: flex; gap: 10px;">
-  <a target="_blank" href="https://www.buymeacoffee.com/rSiZtB3"><img style="height: 50px" src="https://i.imgur.com/KCk0bxY.png" /></a>
-  <a target="_blank" href="https://www.paypal.com/donate/?hosted_button_id=3T9XNAPWW36Z2"><img style="height: 50px" src="https://i.imgur.com/Z3x38ey.png" /></a>
 </div>
 
-## Cryptocurrency Donations
+![Chat over the video](docs/img/en/chat.png)
 
-You can also support the project with cryptocurrency:
+<sub>Demo picture and chat, drawn with the app’s real styles.</sub>
 
-- **Bitcoin:** `bc1qrcdyq2yjgv5alm9kky2e6vyfhnafn3wgd2gjls`
-- **Ethereum:** `0x43b9649985d6789452abe23beb1eb610cee88817`
-- **Solana:** `4qK7eSQemRj85VY9CQp5XHRwX5fNjoSJ1ou4gmqk6jtM`
-- **Litecoin:** `ltc1qp6mya23a73n36dc7r0tfwfphn2v53phmhen99j`
+An app for LG webOS TVs that opens Twitch's own TV client and **skips the stream ads
+without a black screen or a countdown**: the stream keeps playing. On top of that, the
+chat goes over the video, the quality stays where you set it and the coloured buttons do
+what you choose.
 
-## Installation
+Not affiliated with Twitch or Amazon.
 
-- Use [Device Manager app](https://github.com/webosbrew/dev-manager-desktop) - see [Releases](https://github.com/adamff-dev/twitch-adfree-webos/releases) for a
-  prebuilt `.ipk` binary file
-- Use [webOS TV CLI tools](https://webostv.developer.lge.com/develop/tools/cli-installation) -
-  `ares-install twitch...ipk` (for webOS CLI tools configuration see below)
+> **Fork of [Twitch AdFree](https://github.com/adamff-dev/twitch-adfree-webos), the original
+> app by [adamff-dev](https://github.com/adamff-dev), which is no longer in development.**
+> Thank you for creating it and for sharing it as free software: this app would not exist
+> without that work. GauTwitch AdFree goes on from there on its own, so please report its
+> problems [here](https://github.com/Gausak/gautwitch-adfree/issues) and not to the original
+> project. Both can be installed on the same TV.
 
-## Configuration
+## What it does
 
-Configuration screen can be opened by pressing 🟩 GREEN button on the remote.
+- **Skips stream ads.** When Twitch puts an ad in the stream, the app carries on with a
+  clean copy of the same stream, joined without a cut. If every copy has ads, it removes
+  them and the picture waits until the stream is back.
+- **Fixed quality**: best (up to 1080p), 2K, 720p, 480p, 360p, 160p or automatic.
+- **Chat over the video**: position, size, text and background; fading messages, hidden
+  badges and highlighted mentions.
+- **Keeps up with the stream**: it follows raids, reconnects when a stream drops,
+  catches up after a stall and can go to another followed channel when one ends.
+- **Screen off, audio on**, with one button.
+- **Made for OLED**: pure black theme, chat that shifts a few pixels to avoid burn-in and
+  menus that dim when idle. There are original and transparent themes too.
+- **11 languages**, Twitch's own menus included: Spanish, English, Brazilian Portuguese,
+  German, French, Italian, Polish, Turkish, Russian, Japanese and Traditional Chinese.
+- Channel points claimed, cookies rejected, subscriber-only and muted VODs played when
+  Twitch's servers have them.
 
-### Autostart
+![Settings](docs/img/en/settings.png)
 
-In order to autostart an application the following command needs to be executed
-via SSH or Telnet:
+## Remote
 
-```sh
-luna-send-pub -n 1 'luna://com.webos.service.eim/addDevice' '{"appId":"twitch.adamffdev.v1","pigImage":"","mvpdIcon":""}'
-```
+| Button    | What it does                                              |
+| --------- | --------------------------------------------------------- |
+| 🟥 Red    | Settings (always)                                         |
+| 🟩 Green  | Show or hide the chat \*                                  |
+| 🟨 Yellow | Screen off, audio on \*                                   |
+| 🟦 Blue   | Diagnostics: what the app is doing and what has failed \* |
+| 1 2 3 4   | Home (or Log in) · Following · Browse · Search            |
 
-This will make "Twitch AdFree" display as an eligible input application (next
-to HDMI/Live TV, etc...), and, if it was the last selected input, it will be
-automatically launched when turning on the TV.
+\* Can be changed in the settings.
 
-This will also greatly increase startup performance, since it will be runnning
-constantly in the background, at the cost of increased idle memory usage.
-(so far, relatively unnoticable in normal usage)
+## Install and update
 
-In order to disable autostart run this:
+It needs webOS 5 or later. Tested on an LG C2 and an LG C5.
 
-```sh
-luna-send-pub -n 1 'luna://com.webos.service.eim/deleteDevice' '{"appId":"twitch.adamffdev.v1"}'
-```
+1. Download the `.ipk` from [Releases](https://github.com/Gausak/gautwitch-adfree/releases).
+2. Install it with [Device Manager](https://github.com/webosbrew/dev-manager-desktop).
 
-## Building
+After that it updates itself: the app tells you when there is a new version, and you
+install it with OK in the settings. For that, and for switching the screen off, the TV needs
+the [Homebrew Channel](https://github.com/webosbrew/webos-homebrew-channel). Without root
+the screen turns black instead of off, and the app has to be opened by hand after an update.
 
-- Clone the repository
+![New version card](docs/img/en/update.png)
 
-```sh
-git clone https://github.com/adamff-dev/twitch-adfree-webos.git
-```
+## Security and privacy
 
-- Enter the folder and build the App, this will generate a `*.ipk` file.
+- It only talks to Twitch and, to look for new versions, to GitHub (every 6 hours at most;
+  the request says nothing about you or your TV).
+- **Signed updates.** The app only accepts an update signed with a key that is not on
+  GitHub, for this very app, with a higher version and from this repository. The Homebrew
+  Channel then checks that the file is exactly the signed one.
+- Nothing is installed until you press OK.
+- Your Twitch session is only ever sent to Twitch.
 
-```sh
-cd twitch-adfree
+## Build
 
-# Install dependencies (need to do this only when updating local repository / package.json is changed)
-npm install
-
-npm run build && npm run package
-```
-
-## Development TV setup
-
-### Configuring webOS TV CLI tools with Developer Mode App
-
-This is partially based on: https://webostv.developer.lge.com/develop/getting-started/developer-mode-app
-
-- Install Developer Mode app from Content Store
-- Enable developer mode, enable keyserver
-- Download TV's private key: `http://TV_IP:9991/webos_rsa`
-- Configure the device using `ares-setup-device` (`-a` may need to be replaced with `-m` if device named `webos` is already configured)
-  - `PASSPHRASE` is the 6-character passphrase printed on screen in developer mode app
-
-```sh
-ares-setup-device -a webos -i "username=prisoner" -i "privatekey=/path/to/downloaded/webos_rsa" -i "passphrase=PASSPHRASE" -i "host=TV_IP" -i "port=9922"
-```
-
-- Modify device info:
+With Node.js 22:
 
 ```sh
-ares-setup-device --modify emulator --info "host=TV_IP"
+npm ci --ignore-scripts
+npm run check
+npm run package
 ```
 
-### Configuring webOS TV CLI tools with Homebrew Channel / root
+How it works inside, how to add a text or a language and how a release is made:
+[AGENTS.md](AGENTS.md) (in Spanish). Changes: [CHANGELOG.md](CHANGELOG.md) (in Spanish).
 
-- Enable sshd in Homebrew Channel app
-- Generate ssh key on developer machine (`ssh-keygen`)
-- Copy the public key (`id_rsa.pub`) to `/home/root/.ssh/authorized_keys` on TV
-- Configure the device using `ares-setup-device` (`-a` may need to be replaced with `-m` if device named `webos` is already configured)
+## Credits and licence
 
-```sh
-ares-setup-device -a webos -i "username=root" -i "privatekey=/path/to/id_rsa" -i "passphrase=SSH_KEY_PASSPHRASE" -i "host=TV_IP" -i "port=22"
-```
+- [adamff-dev](https://github.com/adamff-dev), author of
+  [Twitch AdFree](https://github.com/adamff-dev/twitch-adfree-webos), the original app.
+  **Thank you!**
+- [webosbrew/youtube-webos](https://github.com/webosbrew/youtube-webos), the base of the
+  original app.
+- [TwitchNoSub](https://github.com/besuper/TwitchNoSub) (VODs) and
+  [TwitchAdSolutions](https://github.com/pixeltris/TwitchAdSolutions) (player Worker).
 
-## Installation
-
-```
-npm run deploy
-```
-
-## Launching
-
-- The app will be available in the TV's app list or launch it using ares-cli.
-
-```sh
-npm run launch
-```
-
-### Launching directly to a specific channel
-
-You can launch the app and navigate directly to a specific Twitch channel using the `channel` parameter.
-
-#### Using luna-send (SSH/Telnet)
-
-Connect to your TV via SSH or Telnet and run:
-
-```sh
-luna-send -n 1 -f luna://com.webos.applicationManager/launch '{"id":"twitch.adamffdev.v1","params":{"channel":"CHANNEL_NAME"}}'
-```
-
-#### Using URL parameter (Development)
-
-If you're testing locally or via CLI:
-
-```sh
-npm run launch -- -p '{"channel":"CHANNEL_NAME"}'
-```
-
-## Build, deploy and launch
-
-The following one-liner is convenient for debugging because it chains together all the essential steps — building, packaging, deploying, and launching — into a single command:
-
-```sh
-pnpm run build && pnpm run package && pnpm run deploy && pnpm run launch
-```
+[GPL-3.0](LICENSE), the same licence as the original app.
