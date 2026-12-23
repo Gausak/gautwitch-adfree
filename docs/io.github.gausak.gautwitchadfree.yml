@@ -1,7 +1,7 @@
-# Listing for https://github.com/webosbrew/apps-repo (packages/io.github.gautwitchadfree.yml)
+# Listing for https://github.com/webosbrew/apps-repo (packages/io.github.gausak.gautwitchadfree.yml)
 title: GauTwitch AdFree
 iconUri: https://raw.githubusercontent.com/Gausak/gautwitch-adfree/main/assets/largeIcon.png
-manifestUrl: https://github.com/Gausak/gautwitch-adfree/releases/latest/download/io.github.gautwitchadfree.manifest.json
+manifestUrl: https://github.com/Gausak/gautwitch-adfree/releases/latest/download/io.github.gausak.gautwitchadfree.manifest.json
 category: streaming
 group: twitch
 pool: main
@@ -18,6 +18,7 @@ description: |
   - Follows raids and reconnects by itself
   - OLED, original and transparent themes
   - 11 languages, Twitch's own menus included
+  - Plays subscriber-only and muted VODs when Twitch's servers have them
   - Signed updates from inside the app
 screenshots:
   - url: https://raw.githubusercontent.com/Gausak/gautwitch-adfree/main/docs/img/en/chat.png

@@ -7,7 +7,7 @@ no sube hasta que se decida; los cambios nuevos se anotan aquí. Lo que hace
 la app está en el [README](README.md).
 
 - **Nombre nuevo**: GauTwitch AdFree, con identificador
-  `io.github.gautwitchadfree`. Fork de
+  `io.github.gausak.gautwitchadfree`. Fork de
   [Twitch AdFree](https://github.com/adamff-dev/twitch-adfree-webos), de
   adamff-dev: el agradecimiento está en los ajustes (Varios) y en el README.
 - **Icono y pantalla de carga propios**: un bocadillo con forma de G.

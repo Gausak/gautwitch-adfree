@@ -5,7 +5,7 @@ qué hace la app; aquí está cómo está hecha y cómo cambiarla sin romperla.
 
 ## Proyecto
 
-- App webOS `io.github.gautwitchadfree` («GauTwitch AdFree»): fork de
+- App webOS `io.github.gausak.gautwitchadfree` («GauTwitch AdFree»): fork de
   [Twitch AdFree](https://github.com/adamff-dev/twitch-adfree-webos), de
   adamff-dev, que ya no está en desarrollo. **El crédito a adamff-dev se mantiene siempre** en el README, en la
   ficha de la tienda y en los ajustes (Varios). El identificador, el nombre y las
